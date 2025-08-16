@@ -1,0 +1,18 @@
+<%- include('partials/header') %>
+
+<article class="card shadow-sm p-4">
+  <h1 class="mb-3"><%= post.title %></h1>
+  <p class="lead"><%= post.content %></p>
+
+  <hr>
+
+  <div class="d-flex gap-2">
+    <a href="/posts/<%= post.id %>/edit" class="btn btn-warning">Edit</a>
+    <form action="/posts/<%= post.id %>?_method=DELETE" method="POST">
+      <button type="submit" class="btn btn-danger">Delete</button>
+    </form>
+    <a href="/" class="btn btn-secondary">Back to Home</a>
+  </div>
+</article>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,29 @@
+<%- include('partials/header') %>
+
+<h1 class="mb-4 text-center">All Posts</h1>
+
+<% if (posts.length === 0) { %>
+  <div class="alert alert-info text-center">No posts yet. Create one!</div>
+<% } else { %>
+  <div class="row g-4">
+    <% posts.forEach(post => { %>
+      <div class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">
+              <a href="/posts/<%= post.id %>" class="text-decoration-none text-primary">
+                <%= post.title %>
+              </a>
+            </h5>
+            <p class="card-text">
+              <%= post.content.length > 150 ? post.content.substring(0, 150) + "..." : post.content %>
+            </p>
+            <a href="/posts/<%= post.id %>" class="btn btn-outline-primary btn-sm">Read More</a>
+          </div>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+<% } %>
+
+<%- include('partials/footer') %>
